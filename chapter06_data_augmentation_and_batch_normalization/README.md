@@ -12,4 +12,4 @@ The book prints only the key lines of each experiment. The notebook fills in the
 
 The photographs come from Imagenette, ten classes of real ImageNet photographs, which the first cell downloads through torchvision (about 95 MB, once) and prepares exactly as Chapter 5 does. Every run is seeded, but arithmetic on a GPU is not perfectly repeatable, so expect results close to the book's rather than identical.
 
-The whole notebook takes roughly 75 minutes on an ordinary laptop CPU, and a small fraction of that on a Colab GPU, which the notebook uses automatically when one is available.
+The whole notebook trains ten networks and takes a little under two hours on an ordinary laptop CPU (measured on two cores), and a small fraction of that on a Colab GPU, which the notebook uses automatically when one is available.
