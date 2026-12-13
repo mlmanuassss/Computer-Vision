@@ -1,4 +1,4 @@
-"""Chapter 3: From Dense Networks to Convolutions -- code from the book, run top to bottom."""
+"""Chapter 3: From Dense Networks to Convolutions -- the code from the book, run top to bottom."""
 
 
 # Feeding Pixels to a Dense Network
@@ -159,3 +159,38 @@ print(learner.conv.weight[0, 0].detach().numpy().round(2))
 train(learner, Xa, ya, epochs=300, lr=0.05)
 print(learner.conv.weight[0, 0].detach().numpy().round(2))
 print(accuracy(learner, Xb, yb))
+
+
+# Practice and Review
+
+torch.manual_seed(0)
+roomy = dense()
+train(roomy, Xa, ya)
+print(accuracy(roomy, Xb, yb))
+
+torch.manual_seed(0)
+one = SlidingNet(filters=1)
+train(one, Xc, yc)
+print(accuracy(one, Xc, yc), accuracy(one, Xs, ys))
+print(sum(p.numel() for p in one.parameters()))
+
+class KeepPosition(nn.Module):
+    def __init__(self):
+        super().__init__()
+        self.conv = nn.Conv2d(1, 8, 3, padding=1)
+        self.out = nn.Linear(8 * 16 * 16, 2)
+
+    def forward(self, x):
+        return self.out(nn.Flatten()(F.relu(self.conv(x))))
+
+torch.manual_seed(0)
+keeper = KeepPosition()
+train(keeper, Xc, yc)
+print(accuracy(keeper, Xc, yc), accuracy(keeper, Xs, ys))
+
+print(learner.conv.weight[1, 0].detach().numpy().round(2))
+torch.manual_seed(1)
+again = TwoFilters()
+train(again, Xa, ya, epochs=300, lr=0.05)
+print(again.conv.weight[0, 0].detach().numpy().round(2))
+print(again.conv.weight[1, 0].detach().numpy().round(2))
