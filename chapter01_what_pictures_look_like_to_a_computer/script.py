@@ -1,4 +1,4 @@
-"""Chapter 1: What Pictures Look Like to a Computer -- code from the book, run top to bottom."""
+"""Chapter 1: What Pictures Look Like to a Computer -- the code from the book, run top to bottom."""
 
 
 # A Photograph Is a Grid of Numbers
@@ -104,3 +104,26 @@ mean = torch.tensor([0.485, 0.456, 0.406]).view(3, 1, 1)
 std = torch.tensor([0.229, 0.224, 0.225]).view(3, 1, 1)
 norm = (small - mean) / std
 print(norm.mean(dim=(1, 2)).round(decimals=2))
+
+
+# Practice and Review
+
+letter = np.full((8, 8), 220, dtype=np.uint8)
+letter[1:7, 2] = 30       # the tall stroke
+letter[6, 2:6] = 30       # the foot
+print(letter[6])
+plt.imshow(letter, cmap="gray", vmin=0, vmax=255)
+plt.show()
+
+tiny[1, 2] = [255, 0, 255]
+print(tiny[1, 2])
+tiny[1, 2] = [0, 255, 255]
+print(tiny[1, 2])
+
+mine = np.array(Image.open("coffee.jpg"))
+print(mine.shape, mine.size)
+
+corner = photo[:50, :50].mean(axis=(0, 1))
+cup = photo[35:75, 230:270].mean(axis=(0, 1))
+print(corner.round(1), round(corner[2] / corner[0], 2))
+print(cup.round(1), round(cup[2] / cup[0], 2))
