@@ -12,4 +12,4 @@ The book trains the network without convolutions the same way as the convolution
 
 The photographs come from Imagenette, ten classes of real ImageNet photographs, which the first cell downloads through torchvision (about 95 MB, once) and prepares exactly as Chapter 5 does. Training uses random batches, so your accuracies will land close to the book's rather than match them to the third decimal.
 
-The code is exactly the book's and runs on the CPU, where the whole notebook takes about 10 minutes on an ordinary laptop (measured on two cores).
+The code is exactly the book's and runs on the CPU, where the whole notebook, including the practice solutions, takes about 15 minutes (measured on four cores; the main training run is about five).
