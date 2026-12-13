@@ -1,4 +1,4 @@
-"""Chapter 2: Classic Image Processing: Filters and Edges -- code from the book, run top to bottom."""
+"""Chapter 2: Classic Image Processing: Filters and Edges -- the code from the book, run top to bottom."""
 
 
 # Brightness, Contrast and Histograms
@@ -106,3 +106,29 @@ def edge_share(img, threshold=200):
 print("original ", edge_share(clean))
 print("dim light", edge_share(clean * 0.4))
 print("grainy   ", edge_share(noisy))
+
+
+# Practice and Review
+
+for k in (20, 40, 60, 80):
+    b = np.clip(gray.astype(np.int16) + k, 0, 255)
+    print(k, round((b == 255).mean() * 100, 1))
+
+rng2 = np.random.default_rng(1)
+heavy = clean.copy()
+m = rng2.random(clean.shape)
+heavy[m < 0.10] = 0
+heavy[m > 0.90] = 255
+print(round(np.abs(heavy - clean).mean(), 1))
+print(round(np.abs(correlate(heavy, gauss, mode="nearest") - clean).mean(), 1))
+print(round(np.abs(median_filter(heavy, size=3) - clean).mean(), 1))
+
+import matplotlib.pyplot as plt
+
+gy = correlate(clean, sobel_y, mode="nearest")
+print(round((np.abs(gy) > 200).mean() * 100, 1))
+plt.imshow(np.abs(gy) > 200, cmap="gray_r")
+plt.show()
+
+for threshold in (70, 80, 90, 100):
+    print(threshold, edge_share(clean * 0.4, threshold))
