@@ -1,4 +1,4 @@
-"""Chapter 4: Building Blocks of a CNN -- code from the book, run top to bottom."""
+"""Chapter 4: Building Blocks of a CNN -- the code from the book, run top to bottom."""
 
 
 # Padding and Stride
@@ -104,3 +104,30 @@ for layer in net:
 print(16 * 3 * 3 * 3 + 16, 32 * 16 * 3 * 3 + 32, 64 * 32 * 3 * 3 + 64,
       16384 * 64 + 64, 64 * 10 + 10)
 print(sum(p.numel() for p in net.parameters()))
+
+
+# Practice and Review
+
+for p, s in [(0, 1), (2, 2)]:
+    layer = nn.Conv2d(1, 1, 5, padding=p, stride=s)
+    print(p, s, layer(torch.zeros(1, 1, 28, 28)).shape[-1])
+
+big = np.zeros((8, 8), dtype=int)
+for row in range(4):
+    for col in range(4):
+        big[row:row + 5, col:col + 5] += 1
+print(big[0, 0], big[3:5, 3:5].min())
+
+deeper = nn.Sequential(
+    nn.Conv2d(3, 16, 3, padding=1), nn.ReLU(), nn.MaxPool2d(2),
+    nn.Conv2d(16, 32, 3, padding=1), nn.ReLU(), nn.MaxPool2d(2),
+    nn.Conv2d(32, 64, 3, padding=1), nn.ReLU(), nn.MaxPool2d(2),
+    nn.Conv2d(64, 128, 3, padding=1), nn.ReLU(), nn.MaxPool2d(2),
+    nn.Flatten(), nn.Linear(128 * 8 * 8, 64), nn.ReLU(), nn.Linear(64, 10))
+print(deeper(torch.zeros(1, 3, 128, 128)).shape[-1],
+      sum(p.numel() for p in deeper.parameters()))
+
+avg_net = nn.Sequential(*[nn.AvgPool2d(2) if isinstance(m, nn.MaxPool2d) else m
+                          for m in net])
+print(avg_net(torch.zeros(1, 3, 128, 128)).shape[-1],
+      sum(p.numel() for p in avg_net.parameters()))
